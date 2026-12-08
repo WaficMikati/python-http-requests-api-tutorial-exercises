@@ -1,0 +1,21 @@
+[project]
+name = "python-http-requests-api-tutorial-exercises"
+version = "1.0.0"
+description = "Learn how to build HTTP requests with Python: auto-graded LearnPack exercises."
+# Python 3.14 on purpose: not the newest release, but one that every library
+# and tool used here already supports. Bump it when the course is next reviewed.
+requires-python = ">=3.14"
+dependencies = [
+    "requests>=2.34.2",
+]
+
+[dependency-groups]
+# Tools LearnPack uses to grade the exercises. `uv sync` installs them.
+dev = [
+    "mock>=5.2.0",
+    "pytest>=9.2.0",
+    "pytest-testdox>=3.1.0",
+]
+
+[tool.uv]
+package = false

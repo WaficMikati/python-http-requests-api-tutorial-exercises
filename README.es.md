@@ -22,7 +22,7 @@ Puedes empezar estos ejercicios en pocos segundos haciendo clic en: [Abrir en Co
 
 Clona el repositorio en tu ambiente local y sigue los siguientes pasos:
 
-1. Asegúrate de instalar [LearnPack](https://www.learnpack.co/), node.js versión 14+ y Python versión 3+. Este es el comando para instalar LearnPack:
+1. Asegúrate de instalar [LearnPack](https://www.learnpack.co/), node.js versión 14+ y [uv](https://docs.astral.sh/uv/getting-started/installation/), el gestor de proyectos de Python (instala por ti la versión de Python correcta). Este es el comando para instalar LearnPack:
 
 ```bash
 $ npm i learnpack -g
@@ -32,9 +32,13 @@ $ learnpack plugins:install learnpack-python
 2. Comienza con los ejercicios ejecutando el siguiente comando al mismo nivel que tu archivo `learn.json`:
 
 ```bash
-$ pip3 install pytest==6.2.5 pytest-testdox mock requests toml
-$ learnpack start
+$ uv sync
+$ uv run learnpack start
 ```
+
+> Nota: `uv sync` instala Python 3.14 y las herramientas que califican los ejercicios en una carpeta `.venv` dentro del proyecto, y `uv run` inicia LearnPack con ese entorno.
+
+> ¿Por qué Python 3.14? Estos ejercicios lo usan a propósito, aunque existan versiones más recientes: elegimos una versión que ya ha tenido tiempo de madurar, para que todas las librerías y herramientas del curso la soporten.
 <!-- endhide -->
 
 ## ¿Cómo están organizados los ejercicios?

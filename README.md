@@ -24,7 +24,7 @@ You can open these exercises in just a few seconds by clicking: [Open in Codespa
 
 Clone the repository in your local environment and follow the steps below:
 
-1. Make sure you install [LearnPack](https://www.learnpack.co/), node.js version 14+, and Python version 3+. This is the command to install LearnPack:
+1. Make sure you install [LearnPack](https://www.learnpack.co/), node.js version 14+, and [uv](https://docs.astral.sh/uv/getting-started/installation/), the Python project manager (it installs the right Python version for you). This is the command to install LearnPack:
 
 ```bash
 $ npm i learnpack -g
@@ -34,9 +34,13 @@ $ learnpack plugins:install learnpack-python
 2. Start the tutorial/exercises by running the following command at the same level your `learn.json` file is:
 
 ```bash
-$ pip3 install pytest==6.2.5 pytest-testdox mock requests toml
-$ learnpack start
+$ uv sync
+$ uv run learnpack start
 ```
+
+> Note: `uv sync` installs Python 3.14 and the tools that grade the exercises into a `.venv` folder inside the project, and `uv run` starts LearnPack with that environment.
+
+> Why Python 3.14? These exercises use it on purpose, even when newer releases exist: we pick a version that has had time to mature, so every library and tool in the course supports it.
 <!-- endhide -->
 
 ## How are the exercises organized?
